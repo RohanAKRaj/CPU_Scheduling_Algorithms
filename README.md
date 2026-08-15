@@ -243,9 +243,10 @@ Check the [testcases](https://github.com/yousefkotp/CPU-Scheduling-Algorithms/tr
 ---
 
 # 👨‍💻 Contributors
+**Shivam Kumar**
 
-**Yousef Kotp**
-🐙 GitHub: [github.com/yousefkotp](https://github.com/yousefkotp)
+🐙 GitHub: [github.com/ShivamSandy](https://github.com/ShivamSandy)
 
-**Adham Mohammed**
-🐙 GitHub: [github.com/adhammohamed1](https://github.com/adhammohamed1)
+**Rohan Raj** 
+
+🐙 GitHub: [github.com/RohanAKRaj](https://github.com/RohanAKRaj)
