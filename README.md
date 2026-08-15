@@ -1,139 +1,251 @@
-# CPU-Scheduling-Algorithms
-An implementation of various CPU scheduling algorithms in C++. The algorithms included are First Come First Serve (FCFS), Round Robin (RR), Shortest Process Next (SPN), Shortest Remaining Time (SRT), Highest Response Ratio Next (HRRN), Feedback (FB) and Aging.
+# 🖥️ CPU Scheduling Algorithms in C++
 
-## Table of Contents
-- [CPU-Scheduling-Algorithms](#cpu-scheduling-algorithms)
-  - [Algorithms](#algorithms)
-    - [First Come First Serve (FCFS)](#first-come-first-serve-fcfs)
-    - [Round Robin with varying time quantum (RR)](#round-robin-with-varying-time-quantum-rr)
-    - [Shortest Process Next (SPN)](#shortest-process-next-spn)
-    - [Shortest Remaining Time (SRT)](#shortest-remaining-time-srt)
-    - [Highest Response Ratio Next (HRRN)](#highest-response-ratio-next-hrrn)
-    - [Feedback (FB)](#feedback-fb)
-    - [Feedback with varying time quantum (FBV)](#feedback-with-varying-time-quantum-fbv)
-    - [Aging](#aging)
-  - [Installation](#installation)
-  - [Input Format](#input-format)
-  - [Contributors](#contributors)
+[![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/) [![Make](https://img.shields.io/badge/Build-Make-A42E2B?style=for-the-badge&logo=gnu&logoColor=white)](https://www.gnu.org/software/make/) [![Algorithms](https://img.shields.io/badge/Algorithms-8-6366F1?style=for-the-badge)](#-scheduling-algorithms) [![License](https://img.shields.io/badge/License-MIT-2E8B57?style=for-the-badge)](#)
 
-## Algorithms
+---
 
-### First Come First Serve (FCFS)
-- First Come First Served (FCFS) is a scheduling algorithm in which the process that arrives first is executed first. It is a simple and easy-to-understand algorithm, but it can lead to poor performance if there are processes with long burst times. This algorithm does not have any mechanism for prioritizing processes, so it is considered a non-preemptive algorithm. In FCFS scheduling, the process that arrives first is executed first, regardless of its burst time or priority. This can lead to poor performance, as longer running processes will block shorter ones from being executed. It is commonly used in batch systems where the order of the processes is important.
+## 📖 Project Overview
 
-### Round Robin with varying time quantum (RR)
-- Round Robin (RR) with variable quantum is a scheduling algorithm that uses a time-sharing approach to divide CPU time among processes. In this version of RR, the quantum (time slice) is not fixed and can be adjusted depending on the requirements of the processes. This allows processes with shorter burst times to be given smaller quanta and vice versa.
+Operating systems must decide, at every instant, which of several competing processes gets the CPU next — a decision that directly affects **waiting time, turnaround time, and system throughput**. This project implements and simulates **eight classic CPU scheduling algorithms** in C++, letting you feed in a custom workload and see exactly how each policy behaves.
 
-- The algorithm works by maintaining a queue of processes, where each process is given a quantum of time to execute on the CPU. When a process's quantum expires, it is moved to the back of the queue, and the next process in the queue is given a quantum of time to execute.
+The simulator supports both a **trace mode** (a instant-by-instant timeline of what's running) and a **stats mode** (aggregate waiting/turnaround statistics per process), so you can both visualize scheduling decisions and quantitatively compare policies.
 
-- The variable quantum allows the algorithm to be more efficient as it allows the CPU to spend more time on shorter processes and less time on longer ones. This can help to minimize the average waiting time for processes. Additionally, it also helps to avoid the issue of starvation, which occurs when a process with a long burst time prevents other processes from executing.
+---
 
-### Shortest Process Next (SPN)
-- Shortest Process Next (SPN) is a scheduling algorithm that prioritizes the execution of processes based on their burst time, or the amount of time they need to complete their task. It is a non-preemptive algorithm which means that once a process starts executing, it runs until completion or until it enters a waiting state.
+## 🎯 Project Objectives
 
-- The algorithm maintains a queue of processes, where each process is given a burst time when it arrives. The process with the shortest burst time is executed first, and as new processes arrive, they are added to the queue and sorted based on their burst time. The process with the shortest burst time will always be at the front of the queue, and thus will always be executed next.
+- Simulate classic CPU scheduling policies from a simple text-based input format.
+- Compare **preemptive vs. non-preemptive** scheduling behavior on the same workload.
+- Demonstrate how **priority aging** solves starvation in priority-based schedulers.
+- Provide instant-by-instant timelines (trace) and aggregate statistics (stats) for analysis.
+- Build a lightweight, dependency-free simulator that compiles with just `g++` and `make`.
 
-- This algorithm can be beneficial in situations where the objective is to minimize the average waiting time for processes, since shorter processes will be executed first, and thus will spend less time waiting in the queue. However, it can lead to longer running processes being blocked by shorter ones, which can negatively impact the overall performance of the system.
+---
 
-- In summary, SPN is a scheduling algorithm that prioritizes the execution of processes based on their burst time, it's non-preemptive and it's commonly used in situations where the objective is to minimize the average waiting time for processes.
-### Shortest Remaining Time (SRT)
-- Shortest Remaining Time Next (SRT) is a scheduling algorithm that is similar to the Shortest Process Next (SPN) algorithm, but it is a preemptive algorithm. This means that once a process starts executing, it can be interrupted by a new process with a shorter remaining time.
+## ✨ Key Features
 
-- The algorithm maintains a queue of processes, where each process is given a burst time when it arrives. The process with the shortest remaining time is executed first, and as new processes arrive, they are added to the queue and sorted based on their remaining time. The process with the shortest remaining time will always be at the front of the queue, and thus will always be executed next.
+- 🕐 First Come First Serve (FCFS) simulation
+- 🔁 Round Robin (RR) with a variable time quantum
+- 📏 Shortest Process Next (SPN) — non-preemptive shortest-job-first
+- ⏱️ Shortest Remaining Time (SRT) — preemptive shortest-job-first
+- 📈 Highest Response Ratio Next (HRRN) — starvation-resistant, non-preemptive
+- 🌀 Feedback (FB) and Feedback with varying quantum (FBV) — multi-level queues
+- 📊 Aging — priority-based scheduling with starvation prevention
+- 🧾 Trace mode (timeline) and stats mode (waiting/turnaround averages)
+- 🧪 Ready-to-run testcases included
 
-- This algorithm can be beneficial in situations where the objective is to minimize the average waiting time for processes, since shorter processes will be executed first, and thus will spend less time waiting in the queue. Additionally, it can be useful in situations where the burst time of processes is not known in advance, since the algorithm can adapt to changes in the remaining time as the process is executing.
+---
 
-- In summary, SRT is a scheduling algorithm that prioritizes the execution of processes based on their remaining time, it's a preemptive algorithm, which means that it can interrupt a process that's already executing if a new process with a shorter remaining time arrives and it's commonly used in situations where the objective is to minimize the average waiting time for processes and burst time is not known in advance.
+# 🛠️ Tech Stack
 
-### Highest Response Ratio Next (HRRN)
+| Category                | Technologies       |
+| ------------------------ | ------------------ |
+| Programming Language     | C++                |
+| Build System              | Make, g++           |
+| Simulation Style          | Discrete-event, instant-by-instant |
+| Version Control           | Git & GitHub        |
 
-- Highest Response Ratio Next (HRRN) is a scheduling algorithm that prioritizes the execution of processes based on their response ratio. It is a non-preemptive algorithm which means that once a process starts executing, it runs until completion or until it enters a waiting state.
+---
 
-- The response ratio is calculated by taking the ratio of the waiting time of a process and its burst time. The process with the highest response ratio is executed first, and as new processes arrive, they are added to the queue and sorted based on their response ratio. The process with the highest response ratio will always be at the front of the queue, and thus will always be executed next.
+# 📂 Project Structure
 
-- This algorithm can be beneficial in situations where the objective is to minimize the average waiting time for processes, since processes with longer waiting times will be executed first, and thus will spend less time waiting in the queue. Additionally, it can be useful in situations where the burst time of processes is not known in advance, since the algorithm can adapt to changes in the waiting time as the process is executing.
-
-- In summary, HRRN is a scheduling algorithm that prioritizes the execution of processes based on their response ratio, it's non-preemptive and it's commonly used in situations where the objective is to minimize the average waiting time for processes and burst time is not known in advance.
-
-### Feedback (FB)
-
-- Feedback is a scheduling algorithm that allocates CPU time to different processes based on their priority level. It is a multi-level priority algorithm that uses multiple priority queues, each with a different priority level.
-
-- Processes with higher priority levels are executed first, and as new processes arrive, they are added to the appropriate priority queue based on their priority level. When a process completes execution, it is moved to the next lower priority queue.
-
-- This algorithm can be beneficial in situations where the system needs to handle a mix of short and long-running processes, as well as processes with varying priority levels. By having multiple priority queues, it ensures that processes with higher priority levels are executed first, while also allowing lower-priority processes to eventually be executed.
-
-- In summary, Feedback is a scheduling algorithm that allocates CPU time based on priority levels, it uses multiple priority queues with different levels of priority, processes with higher priority levels are executed first and when process completes execution, it is moved to the next lower priority queue, it's commonly used in situations where system needs to handle a mix of short and long-running processes, as well as processes with varying priority levels.
-
-### Feedback with varying time quantum (FBV)
-- Same as [Feedback](#feedback-fb) but with varying time quantum.
-- Feedback with varying time quantum also uses multiple priority queues and assigns a different time quantum for each priority level, it allows the algorithm to be more efficient by spending more time on higher-priority processes and less time on lower-priority processes.
-
-### Aging
-
-- Xinu is an operating system developed at Purdue University. The scheduling invariant in Xinu assumes that at any
-time, the highest priority process eligible for CPU service is executing, with round-robin scheduling for processes of
-equal priority. Under this scheduling policy, the processes with the highest priority will always be executing. As a
-result, all the processes with lower priority will never get CPU time. As a result, starvation is produced in Xinu when
-we have two or more processes eligible for execution that have different priorities. For ease of discussion, we call the
-set of processes in the ready list and the current process as the eligible processes.
-
-- To overcome starvation, an aging scheduler may be used. On each rescheduling operation, a timeout for instance, the
-scheduler increases the priority of all the ready processes by a constant number. This avoids starvation as each ready
-process can be passed over by the scheduler only a finite number of times before it has the highest priority.
-
-- Each process has an initial priority that is assigned to it at process creation. Every time the scheduler is called it takes
-the following steps.
-    - The priority of the current process is set to the initial priority assigned to it.
-    - The priorities of all the ready processes (not the current process) are incremented by 1.
-    - The scheduler choses the highest priority process from among all the eligible processes.
-
-- Note that during each call to the scheduler, the complete ready list has to be traversed.
-## Installation
-1- Clone the repository
-
-2- Install g++ compiler and make
-```bash
-sudo apt-get install g++ make
 ```
-3- Compile the code using `make` command
+CPU-Scheduling-Algorithms/
+│
+├── src/
+│   ├── main.cpp
+│   ├── process.h / process.cpp
+│   ├── scheduler.h / scheduler.cpp
+│   └── ...
+│
+├── testcases/
+│   ├── testcase1.txt
+│   ├── testcase2.txt
+│   └── ...
+│
+├── Makefile
+├── README.md
+└── LICENSE
+```
 
-4- Run the executable file
+---
 
-## Input Format
-- Line 1: "trace" or "stats"
-- Line 2: a comma-separated list telling which CPU scheduling policies to be analyzed/visualized along with
-their parameters, if applicable. Each algorithm is represented by a number as listed in the
-introduction section and as shown in the attached testcases.
-Round Robin and Aging have a parameter specifying the quantum q to be used. Therefore, a policy
-entered as 2-4 means Round Robin with q=4. Also, policy 8-1 means Aging with q=1.
- 1. FCFS (First Come First Serve)
- 2. RR (Round Robin)
- 3. SPN (Shortest Process Next)
- 4. SRT (Shortest Remaining Time)
- 5. HRRN (Highest Response Ratio Next)
- 6. FB-1, (Feedback where all queues have q=1)
- 7. FB-2i, (Feedback where q= 2i)
- 8. Aging
-- Line 3: An integer specifying the last instant to be used in your simulation and to be shown on the timeline.
-- Line 4: An integer specifying the number of processes to be simulated.
-- Line 5: Start of description of processes. Each process is to be described on a separate line. For algorithms 1 through 7, each process is described using a comma-separated list specifying:
+# 🔄 Scheduling Workflow
 
-    1- String specifying a process name\
-    2- Arrival Time\
-    3- Service Time
+Every algorithm follows the same overall simulation loop — read the workload, advance the simulation clock instant by instant, apply the policy's selection rule, and record either a trace or aggregate statistics.
 
-- **Note:** For Aging algorithm (algorithm 8), each process is described using a comma-separated list specifying:
+```mermaid
+flowchart LR
+    A[Read input: mode, policies, processes] --> B[Initialize ready queue<br/>at time = 0]
+    B --> C{Advance simulation<br/>clock by 1 instant}
+    C --> D[Admit newly arrived<br/>processes into ready queue]
+    D --> E[Apply policy's selection rule<br/>FCFS / RR / SPN / SRT / HRRN / FB / Aging]
+    E --> F[Run selected process<br/>for this instant]
+    F --> G{All processes<br/>complete?}
+    G -->|No| C
+    G -->|Yes| H[Output trace timeline<br/>or stats summary]
+```
 
-    1- String specifying a process name\
-    2- Arrival Time\
-    3- Priority
-- Processes are assumed to be sorted based on the arrival time. If two processes have the same arrival time, then the one with the lower priority is assumed to arrive first.
-> Check the attached [testcases](https://github.com/yousefkotp/CPU-Scheduling-Algorithms/tree/main/testcases) for more details.
+---
 
+# 🤖 Scheduling Algorithms
 
-## Contributors
+| # | Algorithm | Type | Purpose |
+| --- | --- | --- | --- |
+| 1 | 🕐 FCFS | Non-preemptive | Simplest baseline — runs processes strictly in arrival order |
+| 2 | 🔁 Round Robin (RR) | Preemptive | Time-shares the CPU fairly using a configurable quantum |
+| 3 | 📏 SPN | Non-preemptive | Minimizes waiting time by running the shortest job first |
+| 4 | ⏱️ SRT | Preemptive | Preemptive version of SPN — reacts to newly arrived shorter jobs |
+| 5 | 📈 HRRN | Non-preemptive | Balances short-job priority with fairness via response ratio |
+| 6 | 🌀 FB-1 | Preemptive | Multi-level feedback queues, all with quantum = 1 |
+| 7 | 🌀 FB-2i | Preemptive | Multi-level feedback queues, quantum doubles per level |
+| 8 | 📊 Aging | Preemptive | Increments waiting-process priority each tick to prevent starvation |
 
-- [Yousef Kotp](https://github.com/yousefkotp)
+### Evaluation Considerations
 
-- [Adham Mohammed](https://github.com/adhammohamed1)
+Each policy is evaluated on the same kind of criteria used to compare real OS schedulers:
+
+- **Waiting Time** – time a process spends ready but not running.
+- **Turnaround Time** – total time from arrival to completion.
+- **Response Time** – time from arrival to first execution (most relevant for RR/FB).
+- **Starvation Resistance** – whether long-waiting processes are guaranteed to eventually run (HRRN, Aging).
+
+---
+
+# 📈 Algorithm Behavior Comparison
+
+| Algorithm | Preemptive? | Needs Burst Time Upfront? | Starvation Risk |
+| --- | --- | --- | --- |
+| FCFS | ❌ No | ✅ Yes | Low (simple order) |
+| Round Robin | ✅ Yes | ❌ No | None |
+| SPN | ❌ No | ✅ Yes | High for long jobs |
+| SRT | ✅ Yes | ✅ Yes | High for long jobs |
+| HRRN | ❌ No | ✅ Yes | 🏆 None (response ratio grows with wait) |
+| Feedback (FB/FBV) | ✅ Yes | ❌ No | Moderate |
+| Aging | ✅ Yes | ❌ No (uses priority) | 🏆 None (priority grows with wait) |
+
+> **🏆 Best for starvation resistance:** HRRN and Aging both guarantee that a process's scheduling priority increases the longer it waits, so no process is starved indefinitely.
+
+---
+
+# 📷 Visual Reference
+
+## 🕐 FCFS Execution Timeline
+
+Three processes arriving at t = 0, 1, 2 with burst times 5, 3, 2 — FCFS runs them strictly in arrival order:
+
+```mermaid
+gantt
+    title FCFS Execution Order
+    dateFormat X
+    axisFormat %s
+    section CPU
+    P1 (burst 5) :done, p1, 0, 5
+    P2 (burst 3) :active, p2, 5, 3
+    P3 (burst 2) :         p3, 8, 2
+```
+
+## 🌀 Feedback Multi-Level Queues
+
+```mermaid
+flowchart TB
+    Q0["Queue 0 (highest priority, q=1)"] -->|quantum expires| Q1["Queue 1 (q=2)"]
+    Q1 -->|quantum expires| Q2["Queue 2 (q=4)"]
+    Q2 -->|quantum expires| Q3["Queue 3 (lowest priority)"]
+    New([New process]) --> Q0
+    Q0 -->|finishes| Done([Complete])
+    Q1 -->|finishes| Done
+    Q2 -->|finishes| Done
+    Q3 -->|finishes| Done
+```
+
+## 📊 Aging Priority Update Cycle
+
+```mermaid
+flowchart LR
+    A[Scheduler invoked] --> B[Reset current process<br/>to its initial priority]
+    B --> C[Increment priority of every<br/>other ready process by 1]
+    C --> D[Select highest-priority<br/>eligible process to run]
+    D --> A
+```
+
+---
+
+# 🚀 Installation
+
+```bash
+git clone https://github.com/yousefkotp/CPU-Scheduling-Algorithms.git
+
+cd CPU-Scheduling-Algorithms
+
+sudo apt-get install g++ make
+
+make
+
+./scheduler < testcases/testcase1.txt
+```
+
+---
+
+# 📥 Input Format
+
+| Line | Content |
+| --- | --- |
+| 1 | `trace` or `stats` |
+| 2 | Comma-separated list of policies to run, with parameters where applicable |
+| 3 | Last instant to simulate (used for the timeline) |
+| 4 | Number of processes to simulate |
+| 5+ | One process description per line |
+
+**Policy codes:**
+
+| Code | Algorithm |
+| --- | --- |
+| 1 | FCFS |
+| 2-`q` | Round Robin, quantum `q` |
+| 3 | SPN |
+| 4 | SRT |
+| 5 | HRRN |
+| 6 | FB-1 |
+| 7 | FB-2i |
+| 8-`q` | Aging, quantum `q` |
+
+For example, `2-4` means Round Robin with `q=4`, and `8-1` means Aging with `q=1`.
+
+**Process line format:**
+
+- Algorithms 1–7: `name, arrival_time, service_time`
+- Algorithm 8 (Aging): `name, arrival_time, priority`
+
+> **Note:** Processes are assumed sorted by arrival time. If two processes share the same arrival time, the one with lower priority is assumed to arrive first.
+
+Check the [testcases](https://github.com/yousefkotp/CPU-Scheduling-Algorithms/tree/main/testcases) directory for concrete examples.
+
+---
+
+# 🚀 Future Enhancements
+
+- Interactive web-based visualization of the simulation timeline
+- Support for multi-core / multi-CPU scheduling
+- Additional policies (e.g., Multilevel Queue with fixed classes, EDF)
+- Automated waiting/turnaround-time benchmarking across policies
+- Export trace output to CSV or JSON for external analysis
+
+---
+
+# 📌 Applications
+
+- Operating Systems coursework and teaching demos
+- Benchmarking scheduling policy trade-offs
+- Prototyping custom scheduling heuristics
+- Visualizing preemption and starvation behavior
+
+---
+
+# 👨‍💻 Contributors
+
+**Yousef Kotp**
+🐙 GitHub: [github.com/yousefkotp](https://github.com/yousefkotp)
+
+**Adham Mohammed**
+🐙 GitHub: [github.com/adhammohamed1](https://github.com/adhammohamed1)
