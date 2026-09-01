@@ -242,11 +242,3 @@ Check the [testcases](https://github.com/yousefkotp/CPU-Scheduling-Algorithms/tr
 
 ---
 
-# 👨‍💻 Contributors
-**Shivam Kumar**
-
-🐙 GitHub: [github.com/ShivamSandy](https://github.com/ShivamSandy)
-
-**Rohan Raj** 
-
-🐙 GitHub: [github.com/RohanAKRaj](https://github.com/RohanAKRaj)
