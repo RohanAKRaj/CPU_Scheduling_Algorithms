@@ -14,6 +14,7 @@ bool sortByServiceTime(const tuple<string, int, int> &a, const tuple<string, int
 {
     return (get<2>(a) < get<2>(b));
 }
+
 bool sortByArrivalTime(const tuple<string, int, int> &a, const tuple<string, int, int> &b)
 {
     return (get<1>(a) < get<1>(b));
